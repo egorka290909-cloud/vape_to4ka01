@@ -3,130 +3,151 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vape Shop Mini App</title>
+    <title>Каталог жидкостей</title>
     <script src="https://telegram.org"></script>
     <style>
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: #1a1a1a;
-            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #2b2b2b; /* Серый минималистичный фон */
+            color: #f0f0f0;
             margin: 0;
-            padding: 15px;
+            padding: 16px;
         }
-        h1 {
-            font-size: 24px;
+        .header {
+            font-size: 20px;
+            font-weight: 500;
             text-align: center;
-            margin-bottom: 20px;
-            color: #0088cc;
+            margin-bottom: 24px;
+            color: #ffffff;
+            letter-spacing: 0.5px;
         }
-        .grid {
+        .catalog-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
+            gap: 12px;
         }
-        .card {
-            background-color: #262626;
-            border-radius: 12px;
+        .product-card {
+            background-color: #333333; /* Чуть более светлый серый для карточек */
+            border-radius: 8px;
             padding: 12px;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            border: 1px solid #404040;
         }
-        .card img {
+        .image-wrapper {
             width: 100%;
-            height: 120px;
+            height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #242424;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .product-card img {
+            max-width: 100%;
+            max-height: 100%;
             object-fit: contain;
-            border-radius: 8px;
-            background-color: #1f1f1f;
         }
-        .title {
-            font-size: 14px;
-            font-weight: bold;
-            margin-top: 10px;
-            text-align: center;
-            height: 40px;
+        .product-name {
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 4px;
+            color: #ffffff;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
             overflow: hidden;
+            height: 34px;
         }
-        .desc {
+        .product-desc {
             font-size: 11px;
-            color: #aaaaaa;
-            text-align: center;
-            margin: 5px 0;
-            height: 32px;
+            color: #b0b0b0;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
             overflow: hidden;
+            height: 26px;
         }
-        .price {
-            font-size: 16px;
-            font-weight: 800;
-            color: #4cd964;
+        .product-price {
+            font-size: 14px;
+            font-weight: 700;
+            color: #e0e0e0;
             margin-top: auto;
+            border-top: 1px solid #404040;
+            padding-top: 8px;
         }
     </style>
 </head>
 <body>
 
-    <h1>Каталог Жидкостей</h1>
-    <div class="grid" id="catalog"></div>
+    <div class="header">Каталог жидкостей</div>
+    <div class="catalog-grid" id="catalog"></div>
 
     <script>
-        // Инициализация Telegram Web App
         const tg = window.Telegram.WebApp;
-        tg.expand(); // Развернуть на весь экран
+        tg.expand();
 
-        // Данные, спарсенные из таблицы
-        const products = [
+        // Данные строго из вашей Google таблицы
+        const items = [
             {
                 name: "Alfa Toxic 50mg",
-                desc: "Классическая крепкая линейка Alfa Toxic",
+                taste: "Классическая крепкая линейка жидкости",
                 price: "12 BYN",
-                img: "https://google.com"
+                img: "https://gstatic.com"
             },
             {
-                name: "Рик и Морти на замерзоне 50mg (Ананасовый дайен)",
-                desc: "Ананас апельсин",
+                name: "Рик и Морти на замерзоне 50mg",
+                taste: "Ананасовый дайен (Ананас-апельсин)",
                 price: "15 BYN",
-                img: "https://google.com"
+                img: "https://gstatic.com"
             },
             {
-                name: "Рик и Морти на замерзоне (Апельсиновый кровоток)",
-                desc: "Красный апельсин",
+                name: "Рик и Морти на замерзоне 50mg",
+                taste: "Апельсиновый кровоток (Красный апельсин)",
                 price: "15 BYN",
-                img: "https://google.com"
+                img: "https://gstatic.com"
             },
             {
-                name: "Рик и Морти Sour 20mg (Кислый Маунтиндью)",
-                desc: "Маунтиндью люси",
+                name: "Рик и Морти Sour 20mg",
+                taste: "Кислый Маунтиндью (Маунтиндью люси)",
                 price: "15 BYN",
-                img: "https://google.com"
+                img: "https://gstatic.com"
             },
             {
-                name: "Рик и Морти Sour 50mg (Ананасовый благнар)",
-                desc: "Ананас ежевика",
+                name: "Рик и Морти Sour 50mg",
+                taste: "Ананасовый благнар (Ананас-ежевика)",
                 price: "15 BYN",
-                img: "https://google.com"
+                img: "https://gstatic.com"
             },
             {
                 name: "Rick and Morty bad trip 60mg",
-                desc: "Арбуз малина / Земляника драгонфрут",
+                taste: "Арбуз малина / Земляника драгонфрут",
                 price: "16 BYN",
-                img: "https://google.com"
+                img: "https://gstatic.com"
             }
         ];
 
-        // Рендеринг карточек
-        const catalog = document.getElementById('catalog');
-        products.forEach(prod => {
+        const catalogContainer = document.getElementById('catalog');
+
+        items.forEach(item => {
             const card = document.createElement('div');
-            card.className = 'card';
+            card.className = 'product-card';
             card.innerHTML = `
-                <img src="${prod.img}" alt="${prod.name}">
-                <div class="title">${prod.name}</div>
-                <div class="desc">${prod.desc}</div>
-                <div class="price">${prod.price}</div>
+                <div class="image-wrapper">
+                    <img src="${item.img}" alt="${item.name}" onerror="this.src='https://placehold.co'">
+                </div>
+                <div class="product-name">${item.name}</div>
+                <div class="product-desc">${item.taste}</div>
+                <div class="product-price">${item.price}</div>
             `;
-            catalog.appendChild(card);
+            catalogContainer.appendChild(card);
         });
     </script>
 </body>
 </html>
+
